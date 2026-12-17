@@ -150,6 +150,17 @@ const textures = WORKS.map(w => {
   t.minFilter = THREE.LinearFilter;
   return t;
 });
+// пока видео грузится (медленный интернет), на экранах стоят обложки
+const texLoader = new THREE.TextureLoader();
+const posters = WORKS.map(w => {
+  const t = texLoader.load(post(w), () => { postersReady++; onPoster(); }, undefined, () => { postersReady++; onPoster(); });
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+});
+let postersReady = 0, onPoster = () => {};
+videos.forEach((v, k) => v.addEventListener('playing', () => {
+  panels.forEach(m => { if (m.userData.tex === k) m.material.uniforms.map.value = textures[k]; });
+}, { once: true }));
 
 const vert = `
   varying vec2 vUv; varying float vDepth;
@@ -182,13 +193,13 @@ const geo = new THREE.PlaneGeometry(1.0, 1.778);
 const panels = [];
 for (let i = 0; i < PANELS; i++) {
   const mat = new THREE.ShaderMaterial({
-    uniforms: { map: { value: textures[(i * 3) % textures.length] }, uGlow: { value: 0 }, uFar: { value: 26 } },
+    uniforms: { map: { value: posters[(i * 3) % textures.length] }, uGlow: { value: 0 }, uFar: { value: 26 } },
     vertexShader: vert, fragmentShader: frag, transparent: true, side: THREE.DoubleSide, depthWrite: false,
   });
   const m = new THREE.Mesh(geo, mat);
   const ang = i * 2.399; // золотой угол: панели не стоят друг за другом
   const r = RADIUS * (0.85 + ((i * 7) % 5) * 0.08);
-  m.userData = { ang, r, z0: -i * SPACING, spin: (i % 2 ? 1 : -1) * (0.15 + (i % 3) * 0.05) };
+  m.userData = { tex: (i * 3) % textures.length, ang, r, z0: -i * SPACING, spin: (i % 2 ? 1 : -1) * (0.15 + (i % 3) * 0.05) };
   scene.add(m); panels.push(m);
 }
 
@@ -286,7 +297,7 @@ function frame(now) {
 const loadNum = document.getElementById('loadNum'), loadBar = document.getElementById('loadBar');
 document.body.classList.add('loading');
 let ready = 0, shown = 0;
-const total = videos.length;
+const total = posters.length;
 function setProgress() {
   const target = Math.round(ready / total * 100);
   const tick = () => {
@@ -294,12 +305,9 @@ function setProgress() {
   };
   tick();
 }
-videos.forEach(v => {
-  const ok = () => { ready++; setProgress(); if (ready === total) finish(); };
-  v.addEventListener('canplay', ok, { once: true });
-  v.addEventListener('error', ok, { once: true });
-  v.load();
-});
+onPoster = () => { ready = postersReady; setProgress(); if (ready >= total) finish(); };
+onPoster();
+videos.forEach(v => { v.load(); v.play().catch(() => {}); });
 let finished = false;
 function finish() {
   if (finished) return; finished = true;
@@ -312,7 +320,7 @@ function finish() {
     document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
   }, 500);
 }
-setTimeout(finish, 6000); // не держим зрителя дольше 6 секунд
+setTimeout(finish, 4000); // не держим зрителя дольше 4 секунд
 // на iOS автоплей может стартовать только после касания
 addEventListener('touchstart', () => videos.forEach(v => v.paused && v.play().catch(() => {})), { once: true, passive: true });
 
