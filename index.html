@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aitkul Ualikhan — AI Video Creator</title>
+<meta name="description" content="Портфолио AI Video Creator: ролики для TikTok, Reels и Shorts. 500+ роликов, лучший набрал 4,2 млн просмотров.">
+<meta property="og:title" content="Aitkul Ualikhan — AI Video Creator">
+<meta property="og:description" content="AI-видео для TikTok, Reels и Shorts. 500+ роликов, лучший набрал 4,2 млн просмотров.">
+<meta property="og:image" content="media/7649786521872092434.jpg">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-name">AITKUL UALIKHAN</div>
+  <div class="loader-count"><span id="loadNum">0</span>%</div>
+  <div class="loader-bar"><i id="loadBar"></i></div>
+</div>
+
+<canvas id="world"></canvas>
+<div class="shade" id="shade"></div>
+<div class="grain"></div>
+<div class="cursor" id="cursor"><span>Смотреть</span></div>
+
+<header class="top">
+  <a href="#hero" class="logo">AU<sup>®</sup></a>
+  <nav>
+    <a href="#works">Работы</a>
+    <a href="#process">Процесс</a>
+    <a href="#about">Обо мне</a>
+    <a href="#contact">Контакты</a>
+  </nav>
+  <span class="status"><i></i>Открыт к работе</span>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow reveal">AI Video Creator · TikTok · Reels · Shorts</p>
+      <h1 class="hero-title">
+        <span class="line"><span>Aitkul</span></span>
+        <span class="line"><span>Ualikhan</span></span>
+      </h1>
+      <p class="hero-sub reveal">Делаю AI-видео, которые смотрят миллионы.<br>500+ роликов за год, лучший набрал 4,2 млн.</p>
+    </div>
+    <div class="scroll-hint"><span>Листай</span><i></i></div>
+  </section>
+
+  <!-- MANIFEST -->
+  <section class="manifest">
+    <p class="words" id="manifest">Придумываю миры, которых не существует, и собираю из них ролики, которые досматривают до конца.</p>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats">
+    <div class="stat reveal"><b data-count="500">0</b><em>+</em><span>роликов сделано</span></div>
+    <div class="stat reveal"><b data-count="4.2" data-dec="1">0</b><em>млн</em><span>у самого залетевшего ролика</span></div>
+    <div class="stat reveal"><b data-count="179">0</b><em>тыс</em><span>лайков</span></div>
+    <div class="stat reveal"><b data-count="1">0</b><em>год+</em><span>в AI-видео</span></div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured" id="featured">
+    <div class="feat-phone reveal" data-open="0">
+      <video src="media/7649786521872092434-loop.mp4" poster="media/7649786521872092434.jpg" muted loop playsinline autoplay></video>
+      <a class="tt" href="https://www.tiktok.com/@stoq_global/video/7649786521872092434" target="_blank" rel="noopener" aria-label="Открыть в TikTok"></a>
+    </div>
+    <div class="feat-text">
+      <p class="eyebrow reveal">Главный хит</p>
+      <h2 class="reveal">Облако<br>в ладони</h2>
+      <p class="feat-desc reveal">Съёмка от первого лица: человек идёт по сказочному, но очень реальному миру и запускает руку в маленькое облако.</p>
+      <div class="feat-nums reveal">
+        <div><b>4 200 000</b><span>просмотров</span></div>
+        <div><b>141 700</b><span>лайков</span></div>
+      </div>
+      <button class="btn-play reveal" data-open="0">▶ Смотреть со звуком</button>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="works" id="works">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Избранное</p>
+      <h2 class="reveal">Работы</h2>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process" id="process">
+    <div class="sec-head">
+      <p class="eyebrow reveal">Как я работаю</p>
+      <h2 class="reveal">От идеи до ленты</h2>
+    </div>
+    <ol class="steps">
+      <li class="reveal"><span>01</span><h3>Идея</h3><p>Смотрю тренды и что залетает, ищу крючок на первые две секунды.</p></li>
+      <li class="reveal"><span>02</span><h3>Сценарий</h3><p>Раскадровка и промпты в Claude и ChatGPT. Claude Code автоматизирует рутину.</p></li>
+      <li class="reveal"><span>03</span><h3>Генерация</h3><p>Кадры и движение в Higgsfield AI. Добиваюсь, чтобы картинка не выглядела как нейросеть.</p></li>
+      <li class="reveal"><span>04</span><h3>Монтаж</h3><p>DaVinci Resolve и CapCut: ритм, звук, цвет, субтитры под вертикальный формат.</p></li>
+    </ol>
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>Claude</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Higgsfield AI</span><i>✦</i><span>ChatGPT</span><i>✦</i><span>DaVinci Resolve</span><i>✦</i><span>CapCut</span><i>✦</i>
+        <span>Claude</span><i>✦</i><span>Claude Code</span><i>✦</i><span>Higgsfield AI</span><i>✦</i><span>ChatGPT</span><i>✦</i><span>DaVinci Resolve</span><i>✦</i><span>CapCut</span><i>✦</i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p class="eyebrow reveal">Обо мне</p>
+    <p class="about-big reveal">Мне 20 лет. Больше года делаю AI-видео для соцсетей. Вёл контент брендов <b>STOQ Global</b> и <b>STOQ Kids</b>: реклама приложения, мемы, детские истории и аниме-сериал без слов.</p>
+    <div class="about-cols">
+      <div class="reveal"><span>Ищу</span><p>Постоянную удалённую работу</p></div>
+      <div class="reveal"><span>Форматы</span><p>TikTok, Reels, Shorts, реклама</p></div>
+      <div class="reveal"><span>Сильная сторона</span><p>Залетающие идеи и реалистичный AI</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="eyebrow reveal">Контакты</p>
+    <ul class="links">
+      <li class="reveal"><a href="https://t.me/aaetsp" target="_blank" rel="noopener"><span>Telegram</span><b>@aaetsp</b><i>↗</i></a></li>
+      <li class="reveal"><a href="tel:+77754874139"><span>Телефон</span><b>+7 775 487 41 39</b><i>↗</i></a></li>
+      <li class="reveal"><a href="mailto:modersone@gmail.com"><span>Почта</span><b>modersone@gmail.com</b><i>↗</i></a></li>
+    </ul>
+    <footer>
+      <span>© 2026 Aitkul Ualikhan</span>
+      <span>AI Video Creator</span>
+    </footer>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+  <div class="lb-phone">
+    <video id="lbVideo" playsinline controls></video>
+    <a class="tt" id="lbTT" target="_blank" rel="noopener" aria-label="Открыть в TikTok"></a>
+  </div>
+  <div class="lb-info"><h3 id="lbTitle"></h3><p id="lbMeta"></p></div>
+</div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
